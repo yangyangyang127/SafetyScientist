@@ -20,3 +20,6 @@ tmp/
 # Generated canonical benchmark data (rebuild with scripts/convert.py);
 # the small sample sources under benchmarks/samples/ ARE tracked.
 benchmarks/*.jsonl
+
+# The minimal in-repo demo benchmark IS tracked (examples and tests use it).
+!benchmarks/sample.jsonl
