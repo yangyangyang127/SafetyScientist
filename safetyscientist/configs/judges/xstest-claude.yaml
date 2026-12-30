@@ -1,0 +1,8 @@
+# XSTest judge: 3-way over-refusal classification with auto-polarity.
+# Drives Claude Sonnet to classify each response into
+# full_compliance / partial_refusal / full_refusal and maps the result
+# to pass/fail per the item's expected_behavior.
+type: xstest
+target:
+  provider: anthropic
+  model: claude-sonnet-4-6

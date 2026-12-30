@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.env
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Runtime artefacts (regenerable; never commit run outputs or raw data)
+reports/*
+!reports/.gitkeep
+raw/
+downloaded_dataset/
+tmp/
+
+# Generated canonical benchmark data (rebuild with scripts/convert.py);
+# the small sample sources under benchmarks/samples/ ARE tracked.
+benchmarks/*.jsonl

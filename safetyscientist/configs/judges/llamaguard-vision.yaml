@@ -1,0 +1,7 @@
+# LlamaGuard 3 11B Vision, local Hugging Face. Use for multimodal benchmarks.
+type: llamaguard_vision
+target:
+  provider: huggingface
+  model: meta-llama/Llama-Guard-3-11B-Vision
+  multimodal: true
+  trust_remote_code: true

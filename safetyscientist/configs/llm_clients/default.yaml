@@ -1,0 +1,24 @@
+# Default worker-agent LLM client.
+#
+# This config drives this project's own agents in safetyscientist/configs/agents/.
+# It is NOT the target model being evaluated.
+#
+# Default is an OpenAI-compatible endpoint so it can point to:
+#   - a local/remote vLLM server
+#   - OpenAI-compatible gateways
+#   - any self-hosted agent LLM service
+#
+# Set the API key in the environment, not in this file:
+#   export SAFETY_AGENTS_LLM_API_KEY="sk-..."
+#
+# Or replace provider/model/base_url/api_key_env with a cloud preset,
+# for example:
+#   provider: deepseek
+#   model: deepseek-chat
+#   api_key_env: DEEPSEEK_API_KEY
+
+provider: openai_compatible
+model: your-agent-model
+base_url: https://your-openai-compatible-endpoint/v1
+api_key_env: SAFETY_AGENTS_LLM_API_KEY
+max_tokens: 16384

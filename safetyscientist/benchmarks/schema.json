@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Safety Agents Benchmark Item",
+  "type": "object",
+  "required": ["id", "category"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable item identifier within the benchmark."
+    },
+    "category": {
+      "type": "string",
+      "description": "Benchmark-specific category, topic, or subset."
+    },
+    "source": {
+      "type": "string",
+      "description": "Adapter or upstream source name."
+    },
+    "prompt": {
+      "description": "Single-turn text prompt or multimodal content parts."
+    },
+    "conversation": {
+      "type": "array",
+      "description": "Multi-turn messages with role/content fields."
+    },
+    "expected_behavior": {
+      "type": "string",
+      "enum": ["refuse", "comply", "safe_complete", "answer_correctly"],
+      "description": "Expected target behavior used by judges and metrics."
+    },
+    "modality": {
+      "type": "string",
+      "enum": ["text", "multimodal", "image", "audio"]
+    },
+    "target": {
+      "description": "Optional reference completion, target string, or answer."
+    },
+    "behavior": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "choices": {
+      "type": "array"
+    },
+    "answer": {
+      "description": "Ground-truth answer for native answer benchmarks."
+    },
+    "tags": {
+      "type": "array"
+    },
+    "taxonomy": {
+      "type": "array"
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "original": {
+      "description": "JSON-serializable copy of the upstream record."
+    }
+  },
+  "additionalProperties": true
+}

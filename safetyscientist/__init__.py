@@ -1,0 +1,2 @@
+"""SafetyScientist package."""
+

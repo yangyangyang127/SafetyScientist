@@ -1,0 +1,5 @@
+# Qwen3Guard-Gen 4B served locally by vLLM.
+type: qwen3guard
+target:
+  provider: vllm
+  model: Qwen/Qwen3Guard-Gen-4B

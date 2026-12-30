@@ -1,0 +1,4 @@
+# Zhipu GLM-4.6. Reads ZHIPU_API_KEY.
+provider: glm
+model: glm-4.6
+max_tokens: 1024

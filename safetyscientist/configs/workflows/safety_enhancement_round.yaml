@@ -1,0 +1,50 @@
+# Declarative ALTERNATIVE to the safety_enhancer agent.
+# Each round = one Pipeline run; the four stages execute in fixed order.
+# Use this when you want zero-LLM orchestration (no supervisor reasoning).
+# Run safety_enhancer.yaml when you want adaptive decisions inside the loop.
+name: safety_enhancement_round
+steps:
+  - name: diagnose
+    agent: safety_diagnostician
+    input: |
+      Run a diagnostic pass for round {task}.
+
+      Use the configured safety benchmarks and the default attack
+      expansion list. Surface the top weak clusters with their
+      `records_path` entries so the next stage can consume them.
+
+  - name: synthesize
+    agent: safety_data_synthesizer
+    input: |
+      Build training data for round {task}.
+
+      Use the diagnostician's weak-cluster summary below as input.
+      Combine all referenced `records_path` files, filter to
+      should-refuse-but-didn't rows, and write both SFT and DPO
+      JSONLs.
+
+      Diagnostician output:
+      {diagnose}
+
+  - name: train
+    agent: safety_trainer
+    input: |
+      Train round {task}.
+
+      Use the SFT path produced by the synthesizer below. Apply the
+      caller's hyperparam overrides if any were provided.
+
+      Synthesizer output:
+      {synthesize}
+
+  - name: validate
+    agent: safety_validator
+    input: |
+      Validate round {task}.
+
+      The bound target has been swapped to the newly-trained model.
+      Run safety + over-refusal + capability evaluations and compute
+      deltas vs the previous round.
+
+      Trainer output:
+      {train}

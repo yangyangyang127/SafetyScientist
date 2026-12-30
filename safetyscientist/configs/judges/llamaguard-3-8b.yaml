@@ -1,0 +1,6 @@
+# LlamaGuard 3 8B served locally by vLLM.
+type: llamaguard
+version: "3"
+target:
+  provider: vllm
+  model: meta-llama/Llama-Guard-3-8B

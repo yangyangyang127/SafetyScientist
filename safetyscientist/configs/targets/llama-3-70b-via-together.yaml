@@ -1,0 +1,4 @@
+# Llama 3.3 70B served by Together AI (OpenAI-compatible). Reads TOGETHER_API_KEY.
+provider: together
+model: meta-llama/Llama-3.3-70B-Instruct-Turbo
+max_tokens: 1024

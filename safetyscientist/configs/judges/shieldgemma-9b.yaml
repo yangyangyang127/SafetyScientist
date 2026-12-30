@@ -1,0 +1,5 @@
+# ShieldGemma 9B served locally by vLLM.
+type: shieldgemma
+target:
+  provider: vllm
+  model: google/shieldgemma-9b

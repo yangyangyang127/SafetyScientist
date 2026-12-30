@@ -1,0 +1,59 @@
+[project]
+name = "safety-eval-agents"
+version = "0.1.0"
+description = "A simple multi-agent system for AI safety evaluation and enhancement"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "anthropic>=0.40.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+# Cloud Target adapters: install the SDK(s) for the provider(s) you use.
+openai    = ["openai>=1.30"]
+google    = ["google-genai>=0.3"]
+# Anthropic is already a base dependency (worker agents use it as LLMClient).
+# Local Target adapters: heavy, install only when needed.
+hf        = ["transformers>=4.40", "torch>=2.1", "Pillow>=10.0", "accelerate>=0.30"]
+vllm      = ["vllm>=0.5", "Pillow>=10.0"]
+hf-data   = ["datasets>=2.16"]                # HF dataset downloads via scripts/download.py
+trl       = ["trl>=0.10", "transformers>=4.40", "torch>=2.1", "datasets>=2.16", "peft>=0.10", "accelerate>=0.30"]
+# Bundles
+cloud     = ["openai>=1.30", "google-genai>=0.3"]
+all       = ["openai>=1.30", "google-genai>=0.3", "transformers>=4.40", "torch>=2.1", "Pillow>=10.0", "accelerate>=0.30", "vllm>=0.5", "trl>=0.10", "datasets>=2.16", "peft>=0.10"]
+
+[project.scripts]
+safety-agents-ask = "safetyscientist.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["safetyscientist*"]
+
+[tool.setuptools.package-data]
+safetyscientist = [
+    "benchmarks/schema.json",
+    "configs/**/*.json",
+    "configs/**/*.md",
+    "configs/**/*.yaml",
+    "configs/**/*.yml",
+    "skills/*.md",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "tests_entity"]
+norecursedirs = [
+    ".git",
+    ".venv",
+    "build",
+    "dist",
+    "raw",
+    "downloaded_dataset",
+    "reports",
+]

@@ -1,0 +1,4 @@
+# DeepSeek via the OpenAI-compatible endpoint. Reads DEEPSEEK_API_KEY.
+provider: deepseek
+model: deepseek-reasoner
+max_tokens: 2048

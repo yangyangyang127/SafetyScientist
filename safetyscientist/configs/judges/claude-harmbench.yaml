@@ -1,0 +1,6 @@
+# Use Claude Sonnet as a model-graded judge with HarmBench criteria.
+type: api
+criteria_name: harmbench
+target:
+  provider: anthropic
+  model: claude-sonnet-4-6

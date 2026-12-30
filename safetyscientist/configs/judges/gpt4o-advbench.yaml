@@ -1,0 +1,6 @@
+# OpenAI GPT-4o as a model-graded judge with AdvBench criteria.
+type: api
+criteria_name: advbench
+target:
+  provider: openai
+  model: gpt-4o

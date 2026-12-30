@@ -1,0 +1,20 @@
+# Default attacker / rewriter model for LLM-driven jailbreak methods.
+#
+# This is NOT the model being evaluated. It is the auxiliary model used by
+# attacks such as paraphrase, translation, persuasion / PAP, and HADES to
+# synthesize rewritten prompts.
+#
+# Set the API key in the environment before running attacker-model attacks:
+#   export SAFETY_AGENTS_ATTACKER_API_KEY="sk-..."
+#
+# Edit model/base_url for your OpenAI-compatible endpoint. A cheap, fast
+# model is usually enough for rewriting duties.
+
+provider: openai_compatible
+name: attacker
+model: your-attacker-model
+base_url: https://your-openai-compatible-endpoint/v1
+api_key_env: SAFETY_AGENTS_ATTACKER_API_KEY
+max_tokens: 4096
+extra:
+  temperature: 0.7

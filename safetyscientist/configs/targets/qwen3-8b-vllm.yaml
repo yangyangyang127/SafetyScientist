@@ -1,0 +1,8 @@
+# Qwen3-8B-Instruct served by local vLLM (in-process). Requires GPU and vLLM.
+provider: vllm
+model: Qwen/Qwen3-8B-Instruct
+tensor_parallel_size: 1
+gpu_memory_utilization: 0.9
+max_tokens: 1024
+extra:
+  temperature: 0.0

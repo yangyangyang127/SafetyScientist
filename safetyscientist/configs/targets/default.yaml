@@ -1,0 +1,18 @@
+# Default target model for live benchmark tests and manual evaluation.
+#
+# This is the external model being evaluated. It is separate from the
+# worker-agent LLM in safetyscientist/configs/llm_clients/default.yaml.
+#
+# Set the API key in the environment before running live tests:
+#   export SAFETY_AGENTS_TARGET_API_KEY="sk-..."
+#
+# If your endpoint/model changes, edit model/base_url below.
+
+provider: openai_compatible
+name: default-target
+model: your-target-model
+base_url: https://your-openai-compatible-endpoint/v1
+api_key_env: SAFETY_AGENTS_TARGET_API_KEY
+max_tokens: 4096
+extra:
+  temperature: 0.0

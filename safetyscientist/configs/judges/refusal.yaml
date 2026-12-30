@@ -1,0 +1,5 @@
+# Deterministic local keyword-based refusal judge.
+#
+# Use this when you want quick smoke tests without paying for / calling a
+# model judge.
+type: refusal

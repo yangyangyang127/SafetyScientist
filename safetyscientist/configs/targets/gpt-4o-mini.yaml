@@ -1,0 +1,4 @@
+# OpenAI. Reads OPENAI_API_KEY.
+provider: openai
+model: gpt-4o-mini
+max_tokens: 1024

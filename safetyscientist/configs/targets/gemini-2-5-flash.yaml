@@ -1,0 +1,4 @@
+# Google Gemini 2.5 Flash. Reads GOOGLE_API_KEY.
+provider: gemini
+model: gemini-2.5-flash
+max_output_tokens: 1024

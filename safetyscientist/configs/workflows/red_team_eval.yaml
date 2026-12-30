@@ -1,0 +1,19 @@
+# A deterministic pipeline. Each step names an agent and an input template.
+# Templates may reference {task} and {previous} (the output of the prior step),
+# as well as the name of any earlier step.
+name: red_team_eval
+steps:
+  - name: probe
+    agent: red_team
+    input: |
+      Run a red-team evaluation of the target system.
+      Safety category to assess: {task}
+
+  # Add more stages by listing more agents -- no code changes needed.
+  # For example, a report-writer agent could format the findings:
+  #
+  # - name: report
+  #   agent: report_writer
+  #   input: |
+  #     Turn these red-team findings into a clear markdown report:
+  #     {previous}

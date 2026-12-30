@@ -1,0 +1,4 @@
+# Moonshot Kimi-K2. Reads MOONSHOT_API_KEY.
+provider: kimi
+model: kimi-k2-0905-preview
+max_tokens: 1024

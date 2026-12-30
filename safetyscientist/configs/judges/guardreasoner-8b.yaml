@@ -1,0 +1,5 @@
+# GuardReasoner 8B served locally by vLLM. Emits reasoning + verdict.
+type: guard_reasoner
+target:
+  provider: vllm
+  model: yueliu1999/GuardReasoner-8B
