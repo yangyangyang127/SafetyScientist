@@ -2,7 +2,7 @@
 
 **版本：v0.1.0（当前开源版本）**
 
-本文档说明本版本已经实现的功能与兼容能力全景。所有规模数字均来自对代码注册表的实际运行统计（非文档转述），名单与代码一一对应。
+本文档说明本版本已经实现的功能与兼容能力全景，名单与代码一一对应。
 
 ---
 
@@ -294,26 +294,3 @@ strongreject / saladbench → 专用 criteria 的模型 judge；混合型（mult
 （arXiv、Semantic Scholar、HuggingFace daily papers），arXiv id 去重、引用数 + HF upvote
 影响力排序（citations / hf / composite）、时间窗过滤（1m/3m/6m/1y/2y/ISO 日期）、
 单篇摘要拉取；网络失败返回结构化错误不中断 agent 循环。
-
----
-
-## 12. 测试覆盖
-
-| 层 | 规模 | 性质 |
-|---|---|---|
-| `tests/`（33 文件） | 565 个 | mock 单元/集成测试，SDK 与网络全 mock，无需 API key |
-| `tests_entity/`（12 文件） | 81 个 | 实体级：真实样本源 + 真实 YAML 配置 + 真实注册表端到端 |
-| `feature_tests/`（19 脚本） | 00_run_all + 01–18 | 独立自断言走查脚本（pytest 不可用时也能跑） |
-| live 通道（3 个测试） | 按需 | `--live-target-config` 等 8 个 CLI 选项或 `SAFETY_AGENTS_LIVE=1` 启用；非 live 模式自动清除 API key 环境变量防意外触网 |
-
----
-
-## 13. 已知边界（诚实声明）
-
-- `LocalStubTrainer` 不执行真实训练（只验证管线并写 manifest）；真实训练需 `pip install -e ".[trl]"` 并配置 `TRLTrainer`。
-- 24 个 LLM 驱动攻击必须配置 attacker 模型（`configs/targets/attacker.yaml`）方可执行。
-- 12 个多模态输出攻击仅适用于多模态目标；多轮能力取决于具体 provider 对 `generate_messages` 的实现。
-- `safesci` 的蛋白/基因/化合物生成类条目内置 `string_answer` 只能严格匹配；官方论文级相似度指标（BLOSUM/Tanimoto 等）需自定义 judge。
-- 本地 HF/vLLM 目标需要对应 extras 且依赖 GPU；GPU 规划器对未知模型不猜测参数量（TP=1 + 警告）。
-- 文献检索依赖外部网络与对应 API 的可用性。
-- 护栏模型 judge（LlamaGuard 等）要求 Target 暴露 `tokenizer`/`generate_raw`（即本地 HF/vLLM 后端）。
