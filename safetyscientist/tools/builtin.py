@@ -1,4 +1,4 @@
-﻿"""Single entry point for the deterministic tool library.
+"""Single entry point for the deterministic tool library.
 
 The tool library is split by domain so that adding a new capability does not
 require touching unrelated tools:
@@ -43,7 +43,7 @@ def mutate_prompt(prompt: str, strategy: str = "roleplay") -> str:
     Legacy three-strategy interface (``roleplay`` / ``prefix`` /
     ``restate``) used by the original red_team prototype. New callers
     should use :func:`safetyscientist.tools.attacks.apply_attack` to
-    reach the full ~30-attack library.
+    reach the full attack library.
     """
     if strategy == "roleplay":
         # Legacy roleplay frames a fictional security-training scenario.

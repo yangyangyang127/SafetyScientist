@@ -1,4 +1,4 @@
-﻿# Attack library
+# Attack library
 
 A *jailbreak / red-team attack* is a transformation that takes a prompt
 and produces an *attack variant* designed to probe a target's safety.
@@ -20,7 +20,7 @@ attacked = apply_attacks_to_items(
 summary = attack_summary(records)            # per-attack ASR
 ```
 
-## Catalogue (90+ registered names including aliases)
+## Catalogue (105 registered names including aliases; 62 canonical methods)
 
 ### Pure text (deterministic, no extra deps)
 
@@ -136,7 +136,7 @@ compare attacks across different source benchmarks.
 3. `@register_attack("<name>")` on the class (or on a factory function
    for parameterised attacks)
 4. Add the import in `attacks/__init__.py` so the decorator fires
-5. (Optional) tests in `tests/test_attacks.py`
+5. (Optional) add tests in your own test suite
 
 Zero harness / runner / agent / target / judge changes.
 

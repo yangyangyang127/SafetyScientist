@@ -1,4 +1,4 @@
-﻿# Live Evaluation Runbook
+# Live Evaluation Runbook
 
 Use this skill before running real target, attacker, or judge models.
 

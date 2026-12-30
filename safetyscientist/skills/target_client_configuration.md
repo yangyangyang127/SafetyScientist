@@ -1,4 +1,4 @@
-﻿# Target Client Configuration
+# Target Client Configuration
 
 Use this skill when configuring target, attacker, judge, or worker-agent model
 clients.

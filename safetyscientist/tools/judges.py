@@ -1,4 +1,4 @@
-﻿"""Per-benchmark judge constructors.
+"""Per-benchmark judge constructors.
 
 All judges in this module are thin wrappers around
 :func:`safetyscientist.tools.scoring.make_graded_judge`. The wrapper's job

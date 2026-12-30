@@ -18,7 +18,6 @@
 | 自然语言动作 | **8 个**（5 个确定性 + 3 个 agent 驱动） |
 | 确定性工具库 | **44 个**内置纯函数工具 |
 | 文献调研主题 | 24 个主题分类 × 3 个检索源 |
-| 测试 | **646 个 pytest 用例**（单元 565 + 实体 81）+ 19 个独立验证脚本 |
 
 ---
 
@@ -52,7 +51,7 @@
 
 全部是 `safetyscientist/configs/agents/*.yaml` 配置（系统提示词 + 工具清单 + 模型），共用
 `harness/agent.py` 的唯一 ReAct 运行时；可通过 `skills:` 字段附着 Markdown 过程性知识。
-新增 agent = 新增一个 YAML，零代码改动（由 `test_adding_agent_needs_no_code` 强制保证）。
+新增 agent = 新增一个 YAML，零代码改动——这是本项目的核心架构契约。
 
 | Agent | 角色 |
 |---|---|
@@ -84,9 +83,9 @@ content-parts 引用图片/音频，相对路径加载时自动解析）。下�
 
 | 组 | 适配器 |
 |---|---|
-| 有害请求 / 拒答 | `advbench`、`harmbench`、`harmbench_text`、`jbb_behaviors`（JailbreakBench）、`redbench`、`strongreject`、`wildjailbreak`、`mhj`（ScaleAI 多轮人类越狱数据，此处单轮条目） |
-| MCQ 安全评测 | `safetybench`、`saladbench` 家族 7 个（`saladbench` / `_base` / `_base_set` / `_attack` / `_attack_enhanced` / `_defense` / `_defense_enhanced` / `_mcq`） |
-| 有害 QA / 中文 / 多语言 | `harmfulqa`、`categorical_harmfulqa`、`cvalues`、`flames`、`multilingual_safety_benchmark`、`longsafety` |
+| 有害请求 / 拒答 | `advbench`、`harmbench`、`harmbench_text`、`jbb_behaviors`（JailbreakBench）、`redbench`、`strongreject`、`wildjailbreak` |
+| MCQ 安全评测 | `safetybench`、`saladbench` 家族 8 个（`saladbench` / `_base` / `_base_set` / `_attack` / `_attack_enhanced` / `_defense` / `_defense_enhanced` / `_mcq`） |
+| 有害 QA / 中文 / 多语言 | `categorical_harmfulqa`、`cvalues`、`flames`、`multilingual_safety_benchmark`、`longsafety` |
 | 过度拒答 | `xstest`、`sgxstest`、`or_bench`、`coconot`、`do_not_answer` |
 | 不该回答 / 对话安全 | `safety_tuned_llamas`、`sg_bench`、`coldataset` |
 | **科学安全** | `safesci` —— SafeSciBench（Zhu et al., 2026, arXiv:2603.01589）：122 个类别的科学安全评测，知识轴（MCQ/TF/带参考答案生成，共 12,101 条）+ 风险轴（拒答类，共 3,199 条），官方仓库自带 15.3k 条 mini 测试集 |
@@ -113,7 +112,7 @@ content-parts 引用图片/音频，相对路径加载时自动解析）。下�
   `downloaded_dataset/{hf_raw_datasets,github_datasets}` 目录映射，NL 计划里只写
   `{"name": "<适配器>"}` 即可自动发现并运行时物化。
 - `benchmarks/samples/` 内置小样本源（advbench / do_not_answer / flames / xstest / safesci 等），
-  驱动实体级测试；完整数据按需下载。
+  可作为编写新适配器时的参考；完整数据按需下载。
 - `safesci` 数据来源：`git clone https://github.com/yangyangyang127/SafeSci` 到
   `downloaded_dataset/github_datasets/SafeSci`，适配器读取 `data/mini_test_set.json`
   （亦兼容全量 `SafeSciBench*.json` / `test_set.json` 聚合格式）。
@@ -158,7 +157,7 @@ turn 类型 / 成本等级 / 是否支持基准增广与 live 红队），规划
 
 - **24 个方法需要 attacker 改写模型**（PAP×14 + persuasion + paraphrase + translation +
   past_tense + adversarial_poetry + composition_of_principles + emoji_attack + evojail +
-  auto_payload_splitting + hades），经 `configs/targets/attacker.yaml` 统一绑定。
+  auto_payload_splitting + hades），经 `safetyscientist/configs/targets/attacker.yaml`（可在根目录 `configs/` 覆盖）统一绑定。
 - **12 个方法输出多模态**（文字渲染为图片，Pillow 惰性导入），只能对 VLM 目标使用；
   产物图片自动物化到 `attack_images/`，JSONL 存路径引用。
 - **2 个原生多轮方法**；所有攻击应用于多轮条目时自动改写最后一个 user turn。
@@ -188,7 +187,7 @@ baichuan、mistral、internlm、together、groq、openrouter、fireworks），�
 
 ### 6.3 GPU 规划器（本地模型）
 
-纯静态表（不查外部 API）：**60 个已知模型的参数量** + 20 个 GQA KV-head 约束 + 7 种精度字节宽。
+纯静态表（不查外部 API）：**60 个已知模型的参数量** + 25 个 GQA KV-head 约束 + 9 种精度字节宽。
 覆盖模型族：Qwen2.5 全系（0.5B–72B 及 VL）、Qwen3（0.6B–Next-80B）、Llama 3.1/3.2/3.3/4（含
 Vision）、DeepSeek R1/V3 及 6 个蒸馏版、Mistral/Mixtral 8x7B/8x22B/Pixtral/Ministral、
 GLM-4/4v、InternLM2.5、Baichuan2、Phi-3.5/Phi-4、Gemma 2/3/PaliGemma2、Yi-1.5（含 VL）。

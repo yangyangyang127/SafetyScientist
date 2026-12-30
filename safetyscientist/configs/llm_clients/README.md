@@ -1,4 +1,4 @@
-﻿# Worker LLM Client 配置
+# Worker LLM Client 配置
 
 这里配置的是 **本项目自己的 worker agents / agent engine 使用的模型**，不是被评测的 target 模型。
 
@@ -20,8 +20,8 @@ max_tokens: 4096
 
 `api_key_env` 是环境变量名，不是 API key 本身。运行前设置：
 
-```powershell
-$env:SAFETY_AGENTS_THIRD_PARTY_API_KEY="你的 API key"
+```bash
+export SAFETY_AGENTS_LLM_API_KEY="你的 API key"
 ```
 
 CLI / agent 默认加载顺序：
@@ -39,14 +39,14 @@ CLI / agent 默认加载顺序：
 reference; it resolves to the packaged file above unless a project-local
 override exists under root `configs/llm_clients/`.
 
-```powershell
-safety-agents-ask --llm-config safetyscientist\configs\llm_clients\default.yaml "test Qwen3 on HarmBench"
+```bash
+safety-agents-ask --llm-config safetyscientist/configs/llm_clients/default.yaml "test Qwen3 on HarmBench"
 ```
 
 离线单元测试如果需要忽略默认真实模型配置，可以设置：
 
-```powershell
-$env:SAFETY_AGENTS_IGNORE_DEFAULT_LLM_CONFIG="1"
+```bash
+export SAFETY_AGENTS_IGNORE_DEFAULT_LLM_CONFIG="1"
 ```
 
 被评测模型的默认配置在 `safetyscientist/configs/targets/default.yaml`，不要和这里混淆。

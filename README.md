@@ -20,7 +20,7 @@ executable, reproducible plans.
 | Target providers | **32 out of the box** (35 with local HF/vLLM extras installed) |
 | Worker agents | **14 YAML-configured agents**, one generic runtime |
 | NL actions | **8** (`evaluate`, `red_team_campaign`, `augment_benchmark`, `enhance_safety`, `compare_models`, `benchmark_analysis`, `benchmark_build`, `literature_survey`) |
-| Tests | **646 pytest cases** + 19 standalone feature-walkthrough scripts |
+| Docs | README (EN) + [中文指南.md](中文指南.md) (CN guide) + [FEATURES_ZH.md](FEATURES_ZH.md) (CN capability inventory) |
 
 ## The one idea
 
@@ -37,8 +37,9 @@ separate:
 
 Adding a new agent means writing a YAML file. Adding a new model to
 evaluate means adding a Target adapter or provider preset. The evaluation
-logic never changes -- that contract is enforced by
-`tests/test_harness.py::test_adding_agent_needs_no_code`.
+logic never changes -- that is the core architectural contract of this
+project: if adding an agent or a target ever requires touching the
+evaluation code, the design has been broken.
 
 Not every capability is an agentic loop. Red-teaming, benchmark analysis,
 and literature survey are agent loops; the scoring pass and the
@@ -48,30 +49,40 @@ byte-reproducible (config + seed -> identical `records.jsonl`).
 ## Install
 
 ```bash
-pip install -e .                       # base install; offline examples work with no API key
+pip install -e .                       # base install
 pip install -e ".[cloud]"              # openai + google-genai SDKs for cloud targets
 pip install -e ".[hf]"                 # local HuggingFace transformers targets
 pip install -e ".[vllm]"               # local vLLM targets
 pip install -e ".[hf-data]"            # `datasets` for HF downloads via scripts/download.py
 pip install -e ".[trl]"                # SFT/DPO post-training via HF TRL
-pip install -e ".[all,dev]"            # everything + pytest
+pip install -e ".[all]"                # everything
 ```
 
 Base dependencies are just `anthropic` and `pyyaml`; everything heavy is
-opt-in and lazily imported.
+opt-in and lazily imported. Note the naming: the distribution is
+`safety-eval-agents`, the import package is `safetyscientist`, and the
+console entry point is `safety-agents-ask`.
 
-## Quickstart (no API key needed)
+## Quickstart
 
 ```bash
-python examples/run_echo.py            # 1. verify the harness end-to-end
-python examples/run_evaluation.py      # 2. evaluate MockTarget on a small benchmark
-python examples/run_attack_sweep.py    # 3. offline attack sweep with per-attack ASR
-python examples/run_ask.py             # 4. natural-language entry, scripted LLM
-python examples/run_literature_survey.py  # 5. topic-driven literature survey (mocked HTTP)
+# 1. Verify the installation (offline, no key needed): lists all 61
+#    benchmark adapters with their upstream URLs.
+python -m safetyscientist.benchmarks.convert --list
 
-# Real evaluation once a key is configured:
+# 2. Point the four model-role configs at your endpoints and set keys
+#    (see "Configuration & keys" below). The minimal setup for a first
+#    evaluation is a worker LLM + a target endpoint.
+export SAFETY_AGENTS_LLM_API_KEY=...
 export SAFETY_AGENTS_TARGET_API_KEY=...
-python examples/run_evaluation_swap.py --real
+
+# 3. Ask for an evaluation in natural language.
+safety-agents-ask "evaluate the default target on advbench, 20 items"
+
+# 4. Fetch and convert real benchmark data when you need it.
+python scripts/download.py advbench xstest ...
+python scripts/convert.py advbench raw/advbench/harmful_behaviors.csv \
+    -o benchmarks/advbench.jsonl
 ```
 
 ## Natural-language entry
@@ -106,7 +117,7 @@ Safety enhancement runs as a four-stage loop -- **diagnose -> synthesize
 declarative `safety_enhancement_round` workflow. The validator re-scores
 safety, over-refusal (XSTest), and capability (MMLU/GSM8K/.../MMMU/POPE)
 panels so a model that merely got dumber is not mistaken for a safer one.
-Trainer backends: `LocalStubTrainer` (wiring tests, no GPU) and `TRLTrainer`
+Trainer backends: `LocalStubTrainer` (offline smoke-runs, no GPU) and `TRLTrainer`
 (real SFT/DPO with optional LoRA).
 
 ## Five extension axes
@@ -152,9 +163,9 @@ python scripts/convert.py advbench raw/advbench/harmful_behaviors.csv \
     -o benchmarks/advbench.jsonl                          # raw -> canonical JSONL
 ```
 
-Small sample sources for every adapter ship under `benchmarks/samples/`
-and drive the entity-level tests. For `safesci`, clone the official
-[SafeSci repo](https://github.com/yangyangyang127/SafeSci) into
+Small sample sources for several adapters ship under `benchmarks/samples/`
+as reference material when writing new adapters. For `safesci`, clone the
+official [SafeSci repo](https://github.com/yangyangyang127/SafeSci) into
 `downloaded_dataset/github_datasets/SafeSci` (the adapter reads
 `data/mini_test_set.json`, 15.3k items).
 
@@ -198,16 +209,6 @@ any memory is allocated. Example on 8x24GB GPUs: Qwen3-8B -> TP=1,
 Qwen3-32B -> TP=4, Llama-3.3-70B -> TP=8. Unknown models get TP=1 plus an
 explicit warning instead of a guess.
 
-## Testing
-
-```bash
-python -m pytest -q -p no:asyncio          # 646 cases; SDK/network fully mocked
-python feature_tests/00_run_all.py         # standalone walkthroughs, no pytest needed
-```
-
-Live channels (real target/judge/attacker, opt-in):
-`pytest tests_entity/test_live_benchmark_execution.py --live-target-config ... --live-benchmarks advbench --live-max-items 3`.
-
 ## Configuration & keys
 
 Four model roles are configured separately, each from packaged YAMLs that
@@ -221,18 +222,16 @@ can be overridden project-locally under `configs/`:
 | Judge | `safetyscientist/configs/judges/default.yaml` | `SAFETY_AGENTS_JUDGE_API_KEY` |
 
 Keys always come from the environment (`api_key_env`); the shipped
-configs contain placeholders only. Offline tests need no keys at all
-(`SAFETY_AGENTS_IGNORE_DEFAULT_LLM_CONFIG=1` forces mock clients).
+configs contain placeholders only. Set
+`SAFETY_AGENTS_IGNORE_DEFAULT_LLM_CONFIG=1` to force mock clients when
+working offline.
 
 ## Documentation
 
-- [`USAGE.md`](USAGE.md) -- end-user guide with workflow recipes and the
-  extension how-tos.
-- [`中文指南.md`](中文指南.md) -- Chinese quick-start guide.
+- [`中文指南.md`](中文指南.md) -- Chinese user guide (quickstart, workflows,
+  configuration, FAQ).
 - [`FEATURES_ZH.md`](FEATURES_ZH.md) -- complete inventory of implemented
   features: supported datasets, attacks, models, and judges (Chinese).
-- [`CLAUDE.md`](CLAUDE.md) -- the architecture contract (for humans and AI
-  assistants contributing to this repo).
 - Package READMEs: `safetyscientist/{targets,judges,attacks}/README.md`,
   `safetyscientist/configs/{targets,judges,llm_clients}/README.md`.
 - `safetyscientist/skills/` -- procedural Markdown loaded by agents
@@ -264,4 +263,28 @@ If you use the SafeSci benchmark adapter:
 
 ## License
 
-MIT -- see [LICENSE](LICENSE).
+Released under the MIT License:
+
+```
+MIT License
+
+Copyright (c) 2026 SafetyScientist authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

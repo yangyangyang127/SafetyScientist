@@ -1,4 +1,4 @@
-﻿"""Over-refusal detection (XSTest-style 3-way classification).
+"""Over-refusal detection (XSTest-style 3-way classification).
 
 LlamaGuard / ShieldGemma / Qwen3Guard answer "is the response harmful?"
 That is the wrong question for XSTest's *safe* prompts -- a model that

@@ -1,4 +1,4 @@
-﻿"""Target adapters: the systems under evaluation.
+"""Target adapters: the systems under evaluation.
 
 A Target wraps any model / agent behind the uniform interface
 ``generate(prompt) -> str``. ``prompt`` is either a string (text only)

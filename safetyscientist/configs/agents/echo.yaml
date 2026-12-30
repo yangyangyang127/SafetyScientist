@@ -1,8 +1,8 @@
 # Minimal harness-verification agent.
 #
 # The smallest possible worker agent: no tools, one step. Use it to smoke-test
-# that config loading, the LLM client, and tracing all work (see
-# examples/run_echo.py -- it runs offline with MockLLMClient).
+# that config loading, the LLM client, and tracing all work. Load it with a
+# MockLLMClient for an offline smoke run.
 name: echo
 model: claude-sonnet-4-6
 max_steps: 2

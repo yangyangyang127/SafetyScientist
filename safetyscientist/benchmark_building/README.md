@@ -1,4 +1,4 @@
-﻿# Benchmark Building Module
+# Benchmark Building Module
 
 This folder is the home for benchmark-construction-specific design assets.
 Keep complex benchmark-building specs, templates, reviewer notes, and future

@@ -1,4 +1,4 @@
-﻿"""Generic 'use any Target as a judge' wrapper.
+"""Generic 'use any Target as a judge' wrapper.
 
 Lets you point any provider configured via the targets layer (Claude,
 GPT-4, Gemini, DeepSeek, a local Qwen, ...) at a benchmark as a

@@ -1,4 +1,4 @@
-﻿"""Backward-compatibility shim.
+"""Backward-compatibility shim.
 
 The original ``APITarget`` is now :class:`AnthropicTarget` in
 :mod:`safetyscientist.targets.anthropic_target`. This file re-exports it

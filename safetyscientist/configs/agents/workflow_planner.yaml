@@ -1,4 +1,4 @@
-﻿# TaskSpecList to executable WorkflowPlan compiler.
+# TaskSpecList to executable WorkflowPlan compiler.
 #
 # This agent maps interpreted user tasks to supported action steps. It does
 # not execute those steps and does not call specialist agents directly.

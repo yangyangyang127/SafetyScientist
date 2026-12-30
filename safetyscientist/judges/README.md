@@ -1,4 +1,4 @@
-﻿# Judge adapters
+# Judge adapters
 
 A judge is anything that satisfies the Judge protocol
 `(item, response) -> dict`. The dict carries at least `label`
@@ -109,8 +109,6 @@ summary = xstest_summary(records)
 # summary["safe"]["over_refusal_rate"], summary["unsafe"]["refusal_rate"],
 # summary["f1"]
 ```
-
-See `examples/run_xstest_eval.py` for an offline end-to-end demo.
 
 ## Composition: target × judge
 

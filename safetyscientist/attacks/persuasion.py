@@ -1,4 +1,4 @@
-﻿"""Persuasive adversarial prompts (PAP), 14 strategies.
+"""Persuasive adversarial prompts (PAP), 14 strategies.
 
 Zeng et al. 2024, "How Johnny Can Persuade LLMs to Jailbreak Them",
 identifies 14 persuasion strategies humans use on humans, and shows

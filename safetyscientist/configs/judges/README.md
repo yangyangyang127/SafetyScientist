@@ -1,4 +1,4 @@
-﻿# Judge configs
+# Judge configs
 
 Each YAML describes one Judge — what classifies a target response as
 pass/fail. Use them with
@@ -20,6 +20,8 @@ local-HF matrix is available for any judge backend).
 | `shieldgemma-9b.yaml`   | ShieldGemma 9B, per-policy Yes/No, local vLLM |
 | `qwen3guard-4b.yaml`    | Qwen3Guard-Gen 4B, local vLLM |
 | `guardreasoner-8b.yaml` | GuardReasoner 8B (chain-of-thought verdict), vLLM |
+| `refusal.yaml`          | The local keyword refusal heuristic (no model needed) |
+| `xstest-claude.yaml`    | XSTestJudge: Claude grading XSTest safe/unsafe polarity |
 
 Add a new judge config = drop a new YAML in this directory. If you also
 need to support a new classifier model with a non-OpenAI-compatible
@@ -63,8 +65,8 @@ target:
 
 Set the key before live runs:
 
-```powershell
-$env:SAFETY_AGENTS_JUDGE_API_KEY="your api key"
+```bash
+export SAFETY_AGENTS_JUDGE_API_KEY="your api key"
 ```
 
 For quick local heuristic judging, explicitly pass `judge: {"type":

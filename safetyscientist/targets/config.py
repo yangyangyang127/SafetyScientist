@@ -1,4 +1,4 @@
-﻿"""Build a Target from a YAML / dict config, symmetric to ``EvalConfig``.
+"""Build a Target from a YAML / dict config, symmetric to ``EvalConfig``.
 
 Config shape::
 

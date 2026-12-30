@@ -1,4 +1,4 @@
-﻿# Red-Team Attack Authoring
+# Red-Team Attack Authoring
 
 Use this skill when adding or repairing a jailbreak/red-team method in
 `safetyscientist/attacks/`.

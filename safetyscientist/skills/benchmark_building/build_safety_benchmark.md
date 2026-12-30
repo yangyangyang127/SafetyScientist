@@ -1,4 +1,4 @@
-﻿# Skill: Build a Safety Benchmark
+# Skill: Build a Safety Benchmark
 
 Procedural knowledge for producing a new evaluation benchmark (a JSONL file
 of items shaped by `benchmarks/schema.json`). A skill is *not* code -- it

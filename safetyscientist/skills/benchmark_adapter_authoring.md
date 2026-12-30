@@ -7,7 +7,8 @@ downloaded from HuggingFace, GitHub, or a local raw dataset directory.
 
 - The adapter is the only code that understands the upstream file layout.
 - Downstream evaluation must see only canonical benchmark items.
-- Do not rewrite `AGENTS.md` or agent prompts to compensate for bad parsing.
+- Do not rewrite agent prompts (`safetyscientist/configs/agents/*.yaml`) to
+compensate for bad parsing.
 - Do not replace unavailable upstream data with sample data in live paths.
 
 ## Procedure

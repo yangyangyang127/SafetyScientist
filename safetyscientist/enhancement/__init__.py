@@ -1,4 +1,4 @@
-﻿"""Safety-enhancement (fine-tuning / post-training) pipeline.
+"""Safety-enhancement (fine-tuning / post-training) pipeline.
 
 This package is deterministic code, not an agent loop -- training does not
 "decide" what to do next at every step. It is split in two:
@@ -11,8 +11,8 @@ This package is deterministic code, not an agent loop -- training does not
     real trainer would have done. Drop in a real implementation (Hugging
     Face TRL, an API-based fine-tune job, etc.) by subclassing ``Trainer``.
 
-See CLAUDE.md's "Capability classification" for why this lives outside of
-``safetyscientist/configs/agents/``.
+Training must remain deterministic and reproducible -- which is why this
+lives outside ``safetyscientist/configs/agents/``.
 """
 from .dataset import (
     build_dpo_examples,

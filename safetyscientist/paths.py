@@ -1,4 +1,4 @@
-﻿"""Project and packaged-resource paths.
+"""Project and packaged-resource paths.
 
 Default prompts/configs/skills live inside the ``safetyscientist`` package so
 they are available after installation. Runtime data still lives under the

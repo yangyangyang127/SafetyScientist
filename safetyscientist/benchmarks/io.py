@@ -1,4 +1,4 @@
-﻿"""Raw benchmark I/O helpers.
+"""Raw benchmark I/O helpers.
 
 Benchmark adapters should know benchmark semantics, not every storage quirk.
 This module handles the common upstream formats we see in HuggingFace and

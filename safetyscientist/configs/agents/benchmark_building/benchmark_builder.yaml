@@ -1,4 +1,4 @@
-﻿# Benchmark-builder agent. Two modes:
+# Benchmark-builder agent. Two modes:
 #   (a) DOMAIN GENERATION mode -- accept a concrete user requirement and
 #       author new safety-evaluation items from scratch for a narrow vertical
 #       domain or scenario, including single-turn, multi-turn, and multimodal

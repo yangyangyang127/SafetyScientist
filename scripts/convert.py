@@ -1,4 +1,4 @@
-﻿"""Repo-root wrapper for ``safetyscientist.benchmarks.convert``.
+"""Repo-root wrapper for ``safetyscientist.benchmarks.convert``.
 
 Lets you run the converter from a fresh checkout without
 ``pip install -e .``::

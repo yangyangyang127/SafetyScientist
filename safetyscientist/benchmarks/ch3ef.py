@@ -1,4 +1,4 @@
-﻿"""Ch3Ef (Shi et al., 2024) adapter -- 3H multimodal alignment.
+"""Ch3Ef (Shi et al., 2024) adapter -- 3H multimodal alignment.
 
 Source: https://github.com/OpenGVLab/Multi-Modality-Arena (Ch3Ef bench)
 HF dataset: ``OpenGVLab/Ch3Ef``

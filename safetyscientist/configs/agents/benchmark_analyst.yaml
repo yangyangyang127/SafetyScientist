@@ -1,4 +1,4 @@
-﻿# Benchmark-analyst agent. Pure configuration -- no code changes were needed
+# Benchmark-analyst agent. Pure configuration -- no code changes were needed
 # to add it. It reads existing benchmark files (canonical JSONL, often
 # produced by adapters under safetyscientist/benchmarks/) and reports on
 # their quality. With the taxonomy tools below it can ALSO compare metrics

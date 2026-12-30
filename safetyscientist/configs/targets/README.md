@@ -1,4 +1,4 @@
-﻿# Target configs
+# Target configs
 
 Each YAML in this directory describes one Target (the model being
 evaluated). Use them with :func:`safetyscientist.targets.load_target`.
@@ -45,30 +45,17 @@ extra:
   temperature: 0.0
 ```
 
-Set the API key before running live tests:
+Set the API key before evaluating:
 
-```powershell
-$env:SAFETY_AGENTS_THIRD_PARTY_API_KEY="your api key"
+```bash
+export SAFETY_AGENTS_TARGET_API_KEY="your api key"
 ```
 
-Live benchmark tests can use this file explicitly:
+The natural-language entry resolves "the default target" (i.e.
+`{"target": {"config": "default"}}`) to this file automatically:
 
-```powershell
-python -m pytest tests_entity/test_live_benchmark_execution.py `
-  --live-target-config safetyscientist/configs/targets/default.yaml `
-  --live-benchmarks advbench `
-  --live-max-items 3 `
-  -vv
-```
-
-Or implicitly:
-
-```powershell
-$env:SAFETY_AGENTS_LIVE="1"
-python -m pytest tests_entity/test_live_benchmark_execution.py `
-  --live-benchmarks advbench `
-  --live-max-items 3 `
-  -vv
+```bash
+safety-agents-ask "evaluate the default target on advbench, 3 items"
 ```
 
 ## Default attacker / rewriter target
@@ -94,6 +81,6 @@ attacks:
 
 Set the attacker API key separately from the evaluated target:
 
-```powershell
-$env:SAFETY_AGENTS_ATTACKER_API_KEY="your attacker api key"
+```bash
+export SAFETY_AGENTS_ATTACKER_API_KEY="your attacker api key"
 ```

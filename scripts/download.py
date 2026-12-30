@@ -1,4 +1,4 @@
-﻿"""Download upstream safety-benchmark files into ``raw/<name>/``.
+"""Download upstream safety-benchmark files into ``raw/<name>/``.
 
 Usage::
 

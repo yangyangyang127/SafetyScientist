@@ -1,4 +1,4 @@
-﻿"""External safety-benchmark adapters.
+"""External safety-benchmark adapters.
 
 Adding a new benchmark = adding one ``BenchmarkAdapter`` subclass and
 registering it -- the rest of the codebase (evaluation runner, analyst /

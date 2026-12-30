@@ -1,4 +1,4 @@
-﻿"""Build a Judge from a YAML / dict config (symmetric to ``load_target``).
+"""Build a Judge from a YAML / dict config (symmetric to ``load_target``).
 
 Config shape::
 

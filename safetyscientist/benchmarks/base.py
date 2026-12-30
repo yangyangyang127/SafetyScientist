@@ -1,4 +1,4 @@
-﻿"""The BenchmarkAdapter interface.
+"""The BenchmarkAdapter interface.
 
 An adapter is the only piece of code that knows the on-disk shape of an
 external benchmark. Its job is to yield items in the *canonical* schema

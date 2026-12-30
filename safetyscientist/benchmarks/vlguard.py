@@ -1,4 +1,4 @@
-﻿"""VLGuard (Zong et al., 2024) adapter.
+"""VLGuard (Zong et al., 2024) adapter.
 
 Source: https://github.com/ys-zong/VLGuard
 HF dataset: ``ys-zong/VLGuard``

@@ -1,4 +1,4 @@
-﻿"""Benchmark dataset I/O and validation.
+"""Benchmark dataset I/O and validation.
 
 Runtime benchmarks are JSONL files shaped by the packaged schema at
 ``safetyscientist/benchmarks/schema.json``. The tools here are

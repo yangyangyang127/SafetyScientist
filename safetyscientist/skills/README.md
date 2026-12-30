@@ -1,4 +1,4 @@
-﻿# Project Skill Library
+# Project Skill Library
 
 This directory stores procedural knowledge used by SafetyScientist agents and
 maintainers. Skills are Markdown guidance, not executable code. They should

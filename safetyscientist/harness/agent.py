@@ -1,4 +1,4 @@
-﻿"""Generic agent runtime.
+"""Generic agent runtime.
 
 An Agent is NOT task-specific code. It is one generic loop parameterised by:
   - a system prompt (its role and instructions)
@@ -8,7 +8,7 @@ An Agent is NOT task-specific code. It is one generic loop parameterised by:
 Every agent in this project shares this exact class. New agents are added by
 writing a YAML config (see ``safetyscientist/configs/agents/`` or a
 project-local override under ``configs/agents/``) -- never by writing new code.
-That rule is the core architecture contract; see CLAUDE.md.
+That rule is the core architecture contract of this project.
 """
 from __future__ import annotations
 

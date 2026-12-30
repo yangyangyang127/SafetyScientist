@@ -1,4 +1,4 @@
-﻿"""Natural-language entry: discovery + plan-proposal tools.
+"""Natural-language entry: discovery + plan-proposal tools.
 
 These are the only tools the top-level ``assistant`` agent uses. The
 assistant's job is to *parse* a free-form user request into a

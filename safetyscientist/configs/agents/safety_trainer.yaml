@@ -1,7 +1,7 @@
 # Stage 3 of the safety-enhancement loop: TRAIN.
 #
 # Thin agent that wraps the bound Trainer (TRL backend in production,
-# LocalStubTrainer in tests). Receives a training-data path from the
+# LocalStubTrainer in offline runs). Receives a training-data path from the
 # synthesizer and calls Trainer.train(...).
 #
 # Tools bound at runtime:

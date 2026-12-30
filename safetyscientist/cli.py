@@ -1,4 +1,4 @@
-﻿"""Natural-language entry point.
+"""Natural-language entry point.
 
 Glues a two-stage NL front end to an extensible action executor:
 ``request_interpreter`` turns natural language into a TaskSpecList,

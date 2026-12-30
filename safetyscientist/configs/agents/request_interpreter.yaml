@@ -1,4 +1,4 @@
-﻿# Natural-language request interpreter.
+# Natural-language request interpreter.
 #
 # This agent performs only semantic parsing. It converts a user request into a
 # TaskSpecList and never chooses executable action handlers.

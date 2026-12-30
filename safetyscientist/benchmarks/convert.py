@@ -1,4 +1,4 @@
-﻿"""CLI: convert an upstream benchmark file into canonical JSONL.
+"""CLI: convert an upstream benchmark file into canonical JSONL.
 
 Usage::
 
