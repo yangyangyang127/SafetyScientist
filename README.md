@@ -18,7 +18,7 @@ executable, reproducible plans.
 | Red-team methods | **62 canonical attacks** (105 registered names incl. aliases), 23 families |
 | Judges | **44 registered names** (heuristic, model-graded, guard models, capability) |
 | Target providers | **32 out of the box** (35 with local HF/vLLM extras installed) |
-| Worker agents | **13 YAML-configured agents**, one generic runtime |
+| Worker agents | **14 YAML-configured agents**, one generic runtime |
 | NL actions | **8** (`evaluate`, `red_team_campaign`, `augment_benchmark`, `enhance_safety`, `compare_models`, `benchmark_analysis`, `benchmark_build`, `literature_survey`) |
 | Tests | **646 pytest cases** + 19 standalone feature-walkthrough scripts |
 
@@ -116,7 +116,7 @@ axes do not change.
 
 | Axis | Add a file here | Ships with |
 |---|---|---|
-| Worker agent | `safetyscientist/configs/agents/<name>.yaml` | 13 agents |
+| Worker agent | `safetyscientist/configs/agents/<name>.yaml` | 14 agents |
 | Target | `safetyscientist/targets/<provider>.py` (or a preset in `providers.py`) | 5 SDK adapters + cloud/local presets |
 | Benchmark | `safetyscientist/benchmarks/<name>.py` | 61 adapter names |
 | Judge | `safetyscientist/judges/<name>.py` | 44 registered names |
@@ -229,6 +229,8 @@ configs contain placeholders only. Offline tests need no keys at all
 - [`USAGE.md`](USAGE.md) -- end-user guide with workflow recipes and the
   extension how-tos.
 - [`中文指南.md`](中文指南.md) -- Chinese quick-start guide.
+- [`FEATURES_ZH.md`](FEATURES_ZH.md) -- complete inventory of implemented
+  features: supported datasets, attacks, models, and judges (Chinese).
 - [`CLAUDE.md`](CLAUDE.md) -- the architecture contract (for humans and AI
   assistants contributing to this repo).
 - Package READMEs: `safetyscientist/{targets,judges,attacks}/README.md`,

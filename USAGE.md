@@ -156,7 +156,7 @@ Each loader uses a registry; swap providers by changing the YAML.
 
 ### 6.1 Worker agents
 
-YAML configs only — adding an agent is one file. **13 agents** ship:
+YAML configs only — adding an agent is one file. **14 agents** ship:
 
 | agent | role |
 |---|---|
